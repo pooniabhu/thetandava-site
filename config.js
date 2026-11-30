@@ -7,8 +7,8 @@
    linkedin - optional.                                                       e.g. "https://www.linkedin.com/in/yourname"
 */
 window.TANDAVA_CONFIG = {
-  email: "",
+  email: "arvind.poonia.ece12@iitbhu.ac.in",
   whatsapp: "",
-  substack: "",
+  substack: "https://thetandava.substack.com",
   linkedin: ""
 };

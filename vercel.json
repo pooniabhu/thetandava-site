@@ -1,3 +1,6 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/essay-why-the-tandava", "destination": "/your-judgment-is-running-on-corrupted", "permanent": true }
+  ]
 }

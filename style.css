@@ -130,6 +130,8 @@ p{margin:0 0 1.15em}
 .page-head{padding-top:clamp(3.5rem,8vw,6.5rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
 .page-head h1{font-size:clamp(2.2rem,5.4vw,3.9rem);max-width:18ch}
 .page-head .aka{display:block;margin-top:1rem}
+.page-head.narrow{max-width:var(--read);margin:0 auto}
+.page-head.narrow h1{max-width:none}
 .page-head .lead{max-width:36rem;margin-top:1.5rem}
 .prose{max-width:var(--read)}
 .prose h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:1rem}
