@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tandava</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://thetandava.com/social-preview.png">
+<meta property="og:url" content="https://thetandava.com">
+<meta property="og:title" content="The Tandava">
+<meta property="og:description" content="A mirror for the gap between what you say you value and what you actually do.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #211B4E;
+    --ink-soft: #4A4470;
+    --paper: #F4F1E8;
+    --paper-soft: #EAE5D6;
+    --hub-light: #5C55A3;
+    --hub-mid: #2C266B;
+    --hub-dark: #181347;
+    --rule: rgba(33, 27, 78, 0.14);
+    --max-w: 640px;
+    --pad: 24px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #EDEBFB;
+      --ink-soft: #C6C1E6;
+      --paper: #14112E;
+      --paper-soft: #1C1840;
+      --hub-light: #8A82D6;
+      --hub-mid: #5C55A3;
+      --hub-dark: #2C266B;
+      --rule: rgba(237, 235, 251, 0.16);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #EDEBFB;
+    --ink-soft: #C6C1E6;
+    --paper: #14112E;
+    --paper-soft: #1C1840;
+    --hub-light: #8A82D6;
+    --hub-mid: #5C55A3;
+    --hub-dark: #2C266B;
+    --rule: rgba(237, 235, 251, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, .serif {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 28px var(--pad) 20px;
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  nav .mark { width: 28px; height: 28px; flex-shrink: 0; }
+  nav .name {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 64px var(--pad) 56px;
+    text-align: center;
+  }
+  .hero .mark-large {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 36px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  .hero p.sub {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin: 0 auto 36px;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-whatsapp:hover { transform: translateY(-1px); opacity: 0.92; }
+  .btn-whatsapp:active { transform: translateY(0); }
+  .btn-whatsapp svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ---------- Loop section ---------- */
+  .loop {
+    padding: 8px var(--pad) 64px;
+  }
+  .loop-grid {
+    display: flex;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .loop-item {
+    flex: 1 1 0;
+    padding: 32px 18px;
+    text-align: center;
+    border-left: 1px solid var(--rule);
+  }
+  .loop-item:first-child { border-left: none; }
+  .loop-item .word {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    margin: 0 0 10px;
+  }
+  .loop-item p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .loop-grid { flex-direction: column; }
+    .loop-item { border-left: none; border-top: 1px solid var(--rule); padding: 24px 8px; }
+    .loop-item:first-child { border-top: none; }
+  }
+
+  /* ---------- Honesty section (the one bold moment: inverted) ---------- */
+  .honesty {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px var(--pad);
+    text-align: center;
+  }
+  .honesty h2 {
+    font-size: clamp(24px, 4vw, 30px);
+    margin: 0 0 18px;
+  }
+  .honesty p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(244, 241, 232, 0.78);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  :root[data-theme="dark"] .honesty { background: var(--paper-soft); color: var(--ink); }
+  :root[data-theme="dark"] .honesty p { color: var(--ink-soft); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .honesty { background: var(--paper-soft); color: var(--ink); }
+    :root:not([data-theme="light"]) .honesty p { color: var(--ink-soft); }
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 64px var(--pad) 48px;
+    text-align: center;
+  }
+  footer .tagline {
+    font-family: 'Lora', Georgia, serif;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+  }
+  footer .domain {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 28px;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-whatsapp { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <svg class="mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gNav" cx="38%" cy="32%" r="75%">
+        <stop offset="0%" style="stop-color: var(--hub-light)"/>
+        <stop offset="55%" style="stop-color: var(--hub-mid)"/>
+        <stop offset="100%" style="stop-color: var(--hub-dark)"/>
+      </radialGradient>
+    </defs>
+    <g fill="none" style="stroke: var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120,150 L120,38"/>
+      <path d="M120,150 L64,58"/>
+      <path d="M120,150 L176,58"/>
+      <path d="M120,150 L120,206"/>
+    </g>
+    <circle cx="120" cy="112" r="19" fill="url(#gNav)"/>
+    <circle cx="120" cy="206" r="9" style="fill: var(--ink)"/>
+  </svg>
+  <span class="name">The Tandava</span>
+</nav>
+
+<header class="hero">
+  <svg class="mark-large" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gHero" cx="38%" cy="32%" r="75%">
+        <stop offset="0%" style="stop-color: var(--hub-light)"/>
+        <stop offset="55%" style="stop-color: var(--hub-mid)"/>
+        <stop offset="100%" style="stop-color: var(--hub-dark)"/>
+      </radialGradient>
+    </defs>
+    <g fill="none" style="stroke: var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120,150 L120,38"/>
+      <path d="M120,150 L64,58"/>
+      <path d="M120,150 L176,58"/>
+      <path d="M120,150 L120,206"/>
+    </g>
+    <circle cx="120" cy="112" r="19" fill="url(#gHero)"/>
+    <circle cx="113" cy="105" r="4.5" style="fill: var(--paper)" opacity="0.55"/>
+    <circle cx="120" cy="206" r="9" style="fill: var(--ink)"/>
+  </svg>
+
+  <h1>See yourself clearly.</h1>
+  <p class="sub">A mirror for the gap between what you say you value and what you actually do. No verdicts, no advice you didn't ask for — just the truth, named plainly.</p>
+
+  <a class="btn-whatsapp" href="https://wa.me/10000000000" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.27.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.62-.18 1.3Z"/></svg>
+    Message it on WhatsApp
+  </a>
+</header>
+
+<section class="loop">
+  <div class="wrap">
+    <div class="loop-grid">
+      <div class="loop-item">
+        <p class="word">Reflect</p>
+        <p>Say what's actually going on. It listens, and remembers.</p>
+      </div>
+      <div class="loop-item">
+        <p class="word">Pressure-test</p>
+        <p>It shows you the pattern you might be missing, in your own words.</p>
+      </div>
+      <div class="loop-item">
+        <p class="word">Decide</p>
+        <p>You choose what to create, what to preserve, what to release. Always you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="honesty">
+  <h2 class="serif">It's a mirror, not an oracle.</h2>
+  <p>The Tandava doesn't know your life — only what you tell it. It won't hand you a verdict or tell you who to be. It reflects what's already there, clearly enough that you can't unsee it. What you do next is yours — and so is everything you share. Export it or delete it, any time, no questions asked.</p>
+</section>
+
+<footer>
+  <p class="tagline">Create · Preserve · Release</p>
+  <a class="btn-whatsapp" href="https://wa.me/10000000000" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.27.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.62-.18 1.3Z"/></svg>
+    Talk to The Tandava
+  </a>
+  <p class="domain">thetandava.com</p>
+</footer>
+
+</body>
+</html>
