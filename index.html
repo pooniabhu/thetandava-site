@@ -1,315 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="ember">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Tandava</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta property="og:image" content="https://thetandava.com/social-preview.png">
-<meta property="og:url" content="https://thetandava.com">
-<meta property="og:title" content="The Tandava">
-<meta property="og:description" content="A mirror for the gap between what you say you value and what you actually do.">
+<title>The Tandava | Judge on signal</title>
+<meta name="description" content="Essays, one-to-one advisory and a reflection tool for people who make hard decisions. Clear judgment starts with seeing the noise.">
+<link rel="canonical" href="https://www.thetandava.com/">
+<meta name="theme-color" content="#F5EAD8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Tandava">
+<meta property="og:title" content="The Tandava | Judge on signal">
+<meta property="og:description" content="Essays, one-to-one advisory and a reflection tool for people who make hard decisions. Clear judgment starts with seeing the noise.">
+<meta property="og:url" content="https://www.thetandava.com/">
+<meta property="og:image" content="https://www.thetandava.com/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #211B4E;
-    --ink-soft: #4A4470;
-    --paper: #F4F1E8;
-    --paper-soft: #EAE5D6;
-    --hub-light: #5C55A3;
-    --hub-mid: #2C266B;
-    --hub-dark: #181347;
-    --rule: rgba(33, 27, 78, 0.14);
-    --max-w: 640px;
-    --pad: 24px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #EDEBFB;
-      --ink-soft: #C6C1E6;
-      --paper: #14112E;
-      --paper-soft: #1C1840;
-      --hub-light: #8A82D6;
-      --hub-mid: #5C55A3;
-      --hub-dark: #2C266B;
-      --rule: rgba(237, 235, 251, 0.16);
-    }
-  }
-  :root[data-theme="dark"] {
-    --ink: #EDEBFB;
-    --ink-soft: #C6C1E6;
-    --paper: #14112E;
-    --paper-soft: #1C1840;
-    --hub-light: #8A82D6;
-    --hub-mid: #5C55A3;
-    --hub-dark: #2C266B;
-    --rule: rgba(237, 235, 251, 0.16);
-  }
-
-  * { box-sizing: border-box; }
-
-  html {
-    scroll-padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    transition: background 0.3s ease, color 0.3s ease;
-  }
-
-  h1, h2, .serif {
-    font-family: 'Lora', Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  a { color: inherit; }
-
-  .wrap {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0 var(--pad);
-  }
-
-  /* ---------- Nav ---------- */
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 28px var(--pad) 20px;
-    max-width: var(--max-w);
-    margin: 0 auto;
-  }
-  nav .mark { width: 28px; height: 28px; flex-shrink: 0; }
-  nav .name {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 18px;
-    letter-spacing: 0.01em;
-  }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    padding: 64px var(--pad) 56px;
-    text-align: center;
-  }
-  .hero .mark-large {
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 36px;
-    display: block;
-  }
-  .hero h1 {
-    font-size: clamp(32px, 6vw, 44px);
-    line-height: 1.15;
-    margin: 0 0 18px;
-  }
-  .hero p.sub {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 440px;
-    margin: 0 auto 36px;
-  }
-
-  .btn-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--ink);
-    color: var(--paper);
-    text-decoration: none;
-    padding: 15px 28px;
-    border-radius: 100px;
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .btn-whatsapp:hover { transform: translateY(-1px); opacity: 0.92; }
-  .btn-whatsapp:active { transform: translateY(0); }
-  .btn-whatsapp svg { width: 18px; height: 18px; flex-shrink: 0; }
-
-  /* ---------- Loop section ---------- */
-  .loop {
-    padding: 8px var(--pad) 64px;
-  }
-  .loop-grid {
-    display: flex;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .loop-item {
-    flex: 1 1 0;
-    padding: 32px 18px;
-    text-align: center;
-    border-left: 1px solid var(--rule);
-  }
-  .loop-item:first-child { border-left: none; }
-  .loop-item .word {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 19px;
-    font-style: italic;
-    margin: 0 0 10px;
-  }
-  .loop-item p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-
-  @media (max-width: 560px) {
-    .loop-grid { flex-direction: column; }
-    .loop-item { border-left: none; border-top: 1px solid var(--rule); padding: 24px 8px; }
-    .loop-item:first-child { border-top: none; }
-  }
-
-  /* ---------- Honesty section (the one bold moment: inverted) ---------- */
-  .honesty {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 72px var(--pad);
-    text-align: center;
-  }
-  .honesty h2 {
-    font-size: clamp(24px, 4vw, 30px);
-    margin: 0 0 18px;
-  }
-  .honesty p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: rgba(244, 241, 232, 0.78);
-    max-width: 460px;
-    margin: 0 auto;
-  }
-  :root[data-theme="dark"] .honesty { background: var(--paper-soft); color: var(--ink); }
-  :root[data-theme="dark"] .honesty p { color: var(--ink-soft); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .honesty { background: var(--paper-soft); color: var(--ink); }
-    :root:not([data-theme="light"]) .honesty p { color: var(--ink-soft); }
-  }
-
-  /* ---------- Footer ---------- */
-  footer {
-    padding: 64px var(--pad) 48px;
-    text-align: center;
-  }
-  footer .tagline {
-    font-family: 'Lora', Georgia, serif;
-    font-variant: small-caps;
-    letter-spacing: 0.08em;
-    font-size: 15px;
-    color: var(--ink-soft);
-    margin: 0 0 28px;
-  }
-  footer .domain {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-top: 28px;
-    opacity: 0.7;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .btn-whatsapp { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Tandava", "url": "https://www.thetandava.com", "logo": "https://www.thetandava.com/apple-touch-icon.png", "description": "Essays, one-to-one advisory and a reflection tool on clear judgment."}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="The Tandava, home"><svg class="" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><radialGradient id="g25" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
+<g fill="none" style="stroke:var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M120,150 L120,38"/><path d="M120,150 L64,58"/><path d="M120,150 L176,58"/><path d="M120,150 L120,206"/></g>
+<circle cx="120" cy="112" r="19" fill="url(#g25)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main"><a href="services.html">Services</a><a href="essays.html">Essays</a><a href="mirror.html">Mirror</a><a href="about.html">About</a><a class="btn" href="contact.html">Start a conversation</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><svg class="hero-mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><radialGradient id="g24" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
+<g fill="none" style="stroke:var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M120,150 L120,38"/><path d="M120,150 L64,58"/><path d="M120,150 L176,58"/><path d="M120,150 L120,206"/></g>
+<circle cx="120" cy="112" r="19" fill="url(#g24)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><div class="wrap">
+<h1>Judge on <em>signal</em>.</h1>
+<p class="lead">Most bad decisions aren't made by people who lack information. They're made by people who know enough, and can't see it clearly. The Tandava is a practice built around that gap: essays, one-to-one advisory, and a reflection tool.</p>
+<div class="actions"><a class="btn" href="essay-why-the-tandava.html">Read the first essay</a><a class="btn btn-ghost" href="services.html">Work with me</a></div>
+</div></section>
 
-<nav>
-  <svg class="mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="gNav" cx="38%" cy="32%" r="75%">
-        <stop offset="0%" style="stop-color: var(--hub-light)"/>
-        <stop offset="55%" style="stop-color: var(--hub-mid)"/>
-        <stop offset="100%" style="stop-color: var(--hub-dark)"/>
-      </radialGradient>
-    </defs>
-    <g fill="none" style="stroke: var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M120,150 L120,38"/>
-      <path d="M120,150 L64,58"/>
-      <path d="M120,150 L176,58"/>
-      <path d="M120,150 L120,206"/>
-    </g>
-    <circle cx="120" cy="112" r="19" fill="url(#gNav)"/>
-    <circle cx="120" cy="206" r="9" style="fill: var(--ink)"/>
-  </svg>
-  <span class="name">The Tandava</span>
-</nav>
+<section class="section"><div class="wrap split">
+<div><h2>The problem isn't the information.</h2></div>
+<div class="prose"><p>Picture a product company that has been losing money for two years, and two founders looking at the same numbers. The first shuts it down. The second keeps funding it for another year, not because the data say so, but because closing it would mean admitting he was wrong in front of his team, his peers, his investors and himself.</p>
+<p>I call that something extra <em>noise</em>: the story we're protecting, the face we're saving, the old history with the people involved. Noisy judgment feels exactly like clear thinking, which is what makes it so costly.</p>
+<div class="pull">A dashboard built on a corrupted table looks just as confident as one built on clean data.</div>
+<a class="tlink" href="essay-why-the-tandava.html">Read the essay</a></div>
+</div></section>
 
-<header class="hero">
-  <svg class="mark-large" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="gHero" cx="38%" cy="32%" r="75%">
-        <stop offset="0%" style="stop-color: var(--hub-light)"/>
-        <stop offset="55%" style="stop-color: var(--hub-mid)"/>
-        <stop offset="100%" style="stop-color: var(--hub-dark)"/>
-      </radialGradient>
-    </defs>
-    <g fill="none" style="stroke: var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M120,150 L120,38"/>
-      <path d="M120,150 L64,58"/>
-      <path d="M120,150 L176,58"/>
-      <path d="M120,150 L120,206"/>
-    </g>
-    <circle cx="120" cy="112" r="19" fill="url(#gHero)"/>
-    <circle cx="113" cy="105" r="4.5" style="fill: var(--paper)" opacity="0.55"/>
-    <circle cx="120" cy="206" r="9" style="fill: var(--ink)"/>
-  </svg>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Three ways in.</h2></div>
+<div class="rows">
+<article class="row"><h3>Essays</h3><p>One idea at a time, on how judgment goes wrong and how to return to clarity.</p><a class="tlink" href="essays.html">Read the essays</a></article>
+<article class="row"><h3>Advisory</h3><p>One-to-one work for founders and leaders in a conflict, a stuck decision, or at an ending.</p><a class="tlink" href="services.html">See the services</a></article>
+<article class="row"><h3>Mirror</h3><p>A reflection tool that shows you the gap between what you say you value and what you do. In development.</p><a class="tlink" href="mirror.html">About Mirror</a></article></div></div></section>
 
-  <h1>See yourself clearly.</h1>
-  <p class="sub">A mirror for the gap between what you say you value and what you actually do. No verdicts, no advice you didn't ask for — just the truth, named plainly.</p>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Clarity, where it matters most.</h2>
+<p class="lead">Every conflict, decision, or ending has a truth underneath it that people already sense but can't say. I help bring it into the open, so you can act on it yourself.</p></div>
+<div class="rows"><article class="row"><h3>Business and Family Dispute Mediation<span class="aka">Clarity in Conflict</span></h3><p>For family businesses, co-founders, and partnerships in a dispute that's starting to cost more than it's worth.</p><a class="tlink" href="dispute-mediation.html">Learn more</a></article><article class="row"><h3>Executive Coaching for Strategic Decisions<span class="aka">Clarity in Decision</span></h3><p>For founders and C-suite leaders stuck on a decision they can't move forward on.</p><a class="tlink" href="executive-coaching.html">Learn more</a></article><article class="row"><h3>Exit Strategy Advisory for Founders and Partners<span class="aka">Clarity in Exit</span></h3><p>For founders, partners, and executives who suspect a venture, partnership, or contract has run its course.</p><a class="tlink" href="exit-advisory.html">Learn more</a></article></div></div></section>
 
-  <a class="btn-whatsapp" href="https://wa.me/10000000000" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.27.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.62-.18 1.3Z"/></svg>
-    Message it on WhatsApp
-  </a>
-</header>
+<section class="section"><div class="wrap split">
+<div><h2>From the essays.</h2><p class="muted" style="margin-top:1rem">Short, one idea each, in plain words.</p></div>
+<div class="panel"><h3>Why The Tandava</h3>
+<p>Most bad decisions are made this way. Not by people who don't know enough, but by people who know enough and are not able to see it clearly.</p>
+<p class="muted">Next: where this noise actually comes from, and why trying harder to think clearly usually makes it worse.</p>
+<div class="actions" style="margin-top:1.5rem"><a class="btn btn-ghost" href="essay-why-the-tandava.html">Read the essay</a><a class="tlink" data-cfg="substack" href="#" hidden>Subscribe on Substack</a></div></div>
+</div></section>
 
-<section class="loop">
-  <div class="wrap">
-    <div class="loop-grid">
-      <div class="loop-item">
-        <p class="word">Reflect</p>
-        <p>Say what's actually going on. It listens, and remembers.</p>
-      </div>
-      <div class="loop-item">
-        <p class="word">Pressure-test</p>
-        <p>It shows you the pattern you might be missing, in your own words.</p>
-      </div>
-      <div class="loop-item">
-        <p class="word">Decide</p>
-        <p>You choose what to create, what to preserve, what to release. Always you.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="section band"><div class="wrap">
+<div class="read"><h2>A mirror, <em>not an oracle.</em></h2>
+<p class="lead" style="margin-top:1.5rem">Mirror is a reflection tool that will run in WhatsApp. It won't tell you what to decide. It shows you your own patterns, the gap between what you say you value and what you actually do, and the trade-offs you avoid. You stay the judge.</p></div>
+<div class="trio"><div><h3>Reflect</h3><p>Say what's actually going on. It listens, and remembers.</p></div>
+<div><h3>Pressure-test</h3><p>It shows you the pattern you might be missing, in your own words.</p></div>
+<div><h3>Decide</h3><p>You choose what to create, what to preserve, what to release. Always you.</p></div></div>
+<div class="actions"><a class="btn" href="mirror.html#early-access">Join the early-access list</a><a class="tlink" href="mirror.html">How Mirror will work</a></div>
+</div></section>
 
-<section class="honesty">
-  <h2 class="serif">It's a mirror, not an oracle.</h2>
-  <p>The Tandava doesn't know your life — only what you tell it. It won't hand you a verdict or tell you who to be. It reflects what's already there, clearly enough that you can't unsee it. What you do next is yours — and so is everything you share. Export it or delete it, any time, no questions asked.</p>
-</section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>What you can expect.</h2></div>
+<div class="principles">
+<div><h3>No verdicts.</h3><p>I won't tell you what to decide. Advice delivered with certainty is just more noise. I help you see the path you already know.</p></div>
+<div><h3>Honest limits.</h3><p>Nobody silences the noise once and for all. What's possible is noticing it sooner and returning to clarity faster. I won't promise more than that.</p></div>
+<div><h3>Confidential.</h3><p>What you tell me stays between us. We agree the terms before we begin.</p></div>
+</div></div></section>
 
-<footer>
-  <p class="tagline">Create · Preserve · Release</p>
-  <a class="btn-whatsapp" href="https://wa.me/10000000000" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.27.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.62-.18 1.3Z"/></svg>
-    Talk to The Tandava
-  </a>
-  <p class="domain">thetandava.com</p>
-</footer>
-
+<section class="section cta"><div class="wrap">
+<h2>Start with a confidential conversation.</h2><p class="lead">Tell me what you're facing. We'll work out together whether, and how, I can help.</p>
+<div class="actions"><a class="btn" href="contact.html">Start a conversation</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="index.html"><svg class="" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><radialGradient id="g26" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
+<g fill="none" style="stroke:var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M120,150 L120,38"/><path d="M120,150 L64,58"/><path d="M120,150 L176,58"/><path d="M120,150 L120,206"/></g>
+<circle cx="120" cy="112" r="19" fill="url(#g26)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
+<p>Essays, one-to-one advisory and a reflection tool, built around one idea: judge on signal.</p></div>
+<div><h4>Work</h4><ul>
+<li><a href="dispute-mediation.html">Dispute mediation</a></li>
+<li><a href="executive-coaching.html">Executive coaching</a></li>
+<li><a href="exit-advisory.html">Exit advisory</a></li></ul></div>
+<div><h4>Read</h4><ul>
+<li><a href="essays.html">Essays</a></li>
+<li><a href="mirror.html">Mirror</a></li>
+<li><a data-cfg="substack" href="#" hidden>Subscribe on Substack</a></li></ul></div>
+<div><h4>The Tandava</h4><ul>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a data-cfg="linkedin" href="#" hidden>LinkedIn</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span class="tagline">Create · Preserve · Release</span><span class="small">© 2026 The Tandava</span></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
