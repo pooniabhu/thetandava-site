@@ -15,6 +15,7 @@
   d.querySelectorAll('[data-cfg]').forEach(function (el) {
     var k = el.getAttribute('data-cfg'), v = String(c[k] || '').trim();
     if (!v) { el.hidden = true; return; }
+    el.hidden = false;
     if (k === 'email') {
       var s = el.getAttribute('data-subject');
       el.href = 'mailto:' + v + (s ? '?subject=' + encodeURIComponent(s) : '');
@@ -24,6 +25,14 @@
     } else {
       el.href = v;
     }
+  });
+
+  // Practical details: shown only when filled in assets config.
+  d.querySelectorAll('[data-show-if]').forEach(function (el) {
+    var v = String(c[el.getAttribute('data-show-if')] || '').trim();
+    if (!v) return;
+    el.hidden = false;
+    var t = el.querySelector('[data-text]'); if (t) t.textContent = v;
   });
 
   // Fallback notes: shown only when none of the listed keys are configured.

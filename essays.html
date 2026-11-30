@@ -17,18 +17,17 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="index.html" aria-label="The Tandava, home"><svg class="" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-<defs><radialGradient id="g29" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
+<defs><radialGradient id="g31" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
 <g fill="none" style="stroke:var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M120,150 L120,38"/><path d="M120,150 L64,58"/><path d="M120,150 L176,58"/><path d="M120,150 L120,206"/></g>
-<circle cx="120" cy="112" r="19" fill="url(#g29)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
+<circle cx="120" cy="112" r="19" fill="url(#g31)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" class="site-nav" aria-label="Main"><a href="services.html">Services</a><a href="essays.html" aria-current="page">Essays</a><a href="mirror.html">Mirror</a><a href="about.html">About</a><a class="btn" href="contact.html">Start a conversation</a></nav>
 </div></header>
@@ -38,16 +37,16 @@
 <section class="section"><div class="wrap"><div class="rows">
 <article class="row"><h3>Your Judgment Is Running on Corrupted Data</h3><p>Why smart people make bad calls with good information, and what to do about it.</p><a class="tlink" href="your-judgment-is-running-on-corrupted.html">Read</a></article>
 </div>
-<div class="panel" style="margin-top:3rem"><h3>Next</h3><p class="muted" style="margin:0">Where this noise actually comes from, and why trying harder to think clearly usually makes it worse.</p>
+<div class="panel" style="margin-top:3rem"><h3>New essays</h3><p class="muted" style="margin:0">New essays are published on Substack, one idea at a time.</p>
 <div class="actions" style="margin-top:1.5rem"><a class="btn" data-cfg="substack" href="#" hidden>Subscribe on Substack</a></div></div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="index.html"><svg class="" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-<defs><radialGradient id="g30" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
+<defs><radialGradient id="g32" cx="38%" cy="32%" r="75%"><stop offset="0%" style="stop-color:var(--hub-light)"/><stop offset="55%" style="stop-color:var(--hub-mid)"/><stop offset="100%" style="stop-color:var(--hub-dark)"/></radialGradient></defs>
 <g fill="none" style="stroke:var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M120,150 L120,38"/><path d="M120,150 L64,58"/><path d="M120,150 L176,58"/><path d="M120,150 L120,206"/></g>
-<circle cx="120" cy="112" r="19" fill="url(#g30)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
+<circle cx="120" cy="112" r="19" fill="url(#g32)"/><circle cx="120" cy="206" r="9" style="fill:var(--ink)"/></svg><span>The Tandava</span></a>
 <p>Essays, one-to-one advisory and a reflection tool, built around one idea: judge on signal.</p></div>
 <div><h4>Work</h4><ul>
 <li><a href="dispute-mediation.html">Dispute mediation</a></li>
@@ -60,11 +59,14 @@
 <div><h4>The Tandava</h4><ul>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
+<li><a href="privacy.html">Privacy</a></li>
 <li><a data-cfg="linkedin" href="#" hidden>LinkedIn</a></li></ul></div>
 </div>
 <div class="foot-bottom"><span class="tagline">Create · Preserve · Release</span><span class="small">© 2026 The Tandava</span></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="site.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
